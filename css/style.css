@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-accent: #88CBD1;
+    /* Seafoam Aqua */
+    --secondary-accent: #1B3644;
+    /* Deep Teal */
+    --bg-dark: #1B3644;
+    /* Deep Teal */
+    --bg-card: #204151;
+    /* Lighter Teal for Cards */
+    --text-light: #F4F1EA;
+    /* Cream/Warm White */
+    --text-muted: #A8D1D5;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Navbar Customization */
+.navbar {
+    background: rgba(27, 54, 68, 0.95) !important;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(136, 203, 209, 0.15);
+}
+
+.navbar.scrolled {
+    padding: 0.5rem 0;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.4);
+}
+
+.nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-accent);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--primary-accent) !important;
+}
+
+/* Hero Carousel Styling */
+.carousel-item {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 1.2s ease-in-out, opacity 1.2s ease-in-out;
+}
+
+.carousel-container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    color: var(--text-muted);
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-btns {
+    animation: fadeInUp 1.4s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom Carousel Indicators & Controls */
+.carousel-indicators [data-bs-target] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--primary-accent);
+    margin: 0 8px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+}
+
+/* Button Customization */
+.btn-accent {
+    background-color: var(--primary-accent);
+    color: var(--secondary-accent);
+    padding: 12px 30px;
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: var(--transition);
+    border: 1px solid var(--primary-accent);
+}
+
+.btn-accent:hover {
+    background-color: transparent;
+    color: var(--primary-accent);
+}
+
+.btn-outline-accent {
+    border: 1px solid var(--primary-accent);
+    color: var(--primary-accent);
+    padding: 12px 30px;
+    border-radius: 0;
+    transition: var(--transition);
+}
+
+.btn-outline-accent:hover {
+    background-color: var(--primary-accent);
+    color: var(--secondary-accent);
+}
+
+/* Card Styling */
+.perfume-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(136, 203, 209, 0.1);
+    border-radius: 0;
+    transition: var(--transition);
+    height: 100%;
+    margin-bottom: 2rem;
+    color: #ffffff !important;
+    /* Force white text */
+}
+
+.perfume-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-accent);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.perfume-card img {
+    border-radius: 0;
+    height: 300px;
+    object-fit: cover;
+}
+
+.perfume-card .card-body {
+    padding: 1.5rem;
+}
+
+.perfume-card .card-title,
+.perfume-card .card-text,
+.perfume-card .fw-bold {
+    color: #ffffff !important;
+}
+
+.perfume-brand-name {
+    color: #ffffff;
+    opacity: 0.8;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* Ensure text-muted inside cards is also overridden if necessary */
+.perfume-card .text-muted {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Category Filter */
+.filter-btn {
+    padding: 8px 25px;
+    margin: 5px;
+    border: 1px solid rgba(136, 203, 209, 0.3);
+    background: transparent;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--primary-accent);
+    color: var(--secondary-accent);
+    border-color: var(--primary-accent);
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s all ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Section Spacing & Dual Tones */
+section {
+    padding: 100px 0;
+}
+
+.section-light {
+    background-color: var(--primary-accent);
+    color: var(--secondary-accent);
+}
+
+.section-light .section-title h2,
+.section-light .section-title .underline,
+.section-light .text-accent {
+    color: var(--secondary-accent) !important;
+    background-color: var(--secondary-accent);
+}
+
+.section-light .section-title .underline {
+    background-color: var(--secondary-accent);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: var(--primary-accent);
+    margin-bottom: 15px;
+}
+
+.section-title .underline {
+    width: 60px;
+    height: 2px;
+    background: var(--primary-accent);
+    margin: 0 auto;
+}
+
+/* Utility Colors for HTML integration */
+.text-accent {
+    color: var(--primary-accent) !important;
+}
+
+.border-accent {
+    border-color: var(--primary-accent) !important;
+}
+
+/* Footer Section */
+footer {
+    
+    background-color: #88CBD1;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(27, 54, 68, 0.1) !important;
+}
+
+footer p {
+    color: var(--secondary-accent) !important;
+    font-weight: 500;
+}
+
+footer .text-muted {
+    color: var(--secondary-accent) !important;
+    opacity: 0.7;
+}
